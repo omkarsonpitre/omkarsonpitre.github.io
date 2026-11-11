@@ -409,6 +409,12 @@ img {
   align-items: center;
 }
 
+@media (min-width: 993px) {
+  .hero-container {
+    transform: translateY(28px);
+  }
+}
+
 .availability-pill {
   display: inline-flex;
   align-items: center;
