@@ -2542,6 +2542,7 @@ img { max-width: 100%; }
   .drive-image-card img { aspect-ratio: 16 / 9; object-fit: cover; }
   .analytics-work-groups { gap: 1.4rem; }
   .panel-title { overflow-wrap: anywhere; }
+  .work-panel.active.motion-item { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .motion-item { will-change: auto; }

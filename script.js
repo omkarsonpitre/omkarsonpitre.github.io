@@ -65,6 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const target = tab.dataset.workTab;
     document.querySelectorAll('.work-tab').forEach(item => item.classList.toggle('active', item === tab));
     document.querySelectorAll('.work-panel').forEach(panel => panel.classList.toggle('active', panel.dataset.workPanel === target));
+    if (target === 'video-editing') {
+      document.querySelectorAll('.work-panel[data-work-panel="video-editing"] .short-thumb-img').forEach(image => {
+        image.loading = 'eager';
+        image.fetchPriority = 'high';
+      });
+    }
   }));
 
   document.querySelectorAll('.short-card').forEach(card => card.addEventListener('click', () => openVideoModal(card.dataset.video, card.dataset.title)));
