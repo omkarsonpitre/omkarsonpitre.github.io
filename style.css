@@ -2610,3 +2610,6 @@ img { max-width: 100%; }
 .client-marquee-track.client-marquee-top{animation-name:client-marquee-right;animation-duration:48s;animation-delay:-14s}
 .client-marquee-track.client-marquee-bottom{animation-name:client-marquee-left;animation-duration:56s;animation-delay:-29s}
 @media(max-width:700px){.client-marquee{--client-gap:1.75rem}.client-logo-card{width:205px;height:108px;flex-basis:205px;padding:.9rem}.client-logo-card img{width:154px;height:64px;max-width:154px;max-height:64px}.client-marquee-track.client-marquee-top{animation-duration:38s;animation-delay:-11s}.client-marquee-track.client-marquee-bottom{animation-duration:44s;animation-delay:-22s}}
+
+/* Warm beige client-logo background requested for transparent logos */
+.client-logo-card{background:#F2E6DC}
