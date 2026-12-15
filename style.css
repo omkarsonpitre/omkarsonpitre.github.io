@@ -2571,3 +2571,16 @@ img { max-width: 100%; }
 @keyframes client-marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:700px){.client-marquee{gap:.8rem;margin-top:1.5rem}.client-logo-card{width:148px;height:78px;flex-basis:148px;padding:.75rem;border-radius:.8rem}.client-logo-card img{max-height:52px}.client-marquee-track{gap:.75rem}.client-marquee-left{animation-duration:30s}.client-marquee-right{animation-duration:34s}}
 @media(prefers-reduced-motion:reduce){.client-marquee-track{animation:none}}
+
+/* Client marquee polish: consistent scale, branded frames, and seamless loop */
+.clients-section{position:relative;isolation:isolate;background:linear-gradient(180deg,rgba(255,102,26,.035),transparent 28%,transparent 72%,rgba(255,102,26,.035));border-top:1px solid rgba(255,138,61,.1);border-bottom:1px solid rgba(255,138,61,.1)}
+.clients-section:before{content:"";position:absolute;z-index:-1;top:18%;left:50%;width:42rem;height:20rem;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(255,102,26,.09),transparent 68%);pointer-events:none}
+.client-marquee{--client-gap:1rem;padding:1rem 0 1.3rem;gap:1.25rem}
+.client-marquee-track{gap:var(--client-gap);animation-timing-function:linear;animation-iteration-count:infinite}
+.client-marquee-left{animation-duration:44s}
+.client-marquee-right{animation-duration:48s}
+.client-logo-card{box-sizing:border-box;width:190px;height:96px;flex-basis:190px;padding:1rem 1.2rem;border:1px solid rgba(255,138,61,.42);border-radius:1rem;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,239,225,.94));box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.55);}
+.client-logo-card img{width:142px;height:56px;max-width:142px;max-height:56px;object-fit:contain}
+@keyframes client-marquee-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - (var(--client-gap) / 2)))}}
+@keyframes client-marquee-right{from{transform:translateX(calc(-50% - (var(--client-gap) / 2)))}to{transform:translateX(0)}}
+@media(max-width:700px){.client-marquee{--client-gap:.75rem;gap:1rem}.client-logo-card{width:148px;height:78px;flex-basis:148px;padding:.7rem}.client-logo-card img{width:112px;height:48px;max-width:112px;max-height:48px}.client-marquee-left{animation-duration:36s}.client-marquee-right{animation-duration:40s}}
