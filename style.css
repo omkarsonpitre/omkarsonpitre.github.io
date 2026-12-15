@@ -2588,3 +2588,9 @@ img { max-width: 100%; }
 /* Give client logos more breathing room between repeated sequence items */
 .client-marquee{--client-gap:2rem}
 @media(max-width:700px){.client-marquee{--client-gap:1.25rem}}
+
+/* Larger client logo frames and wider separation */
+.client-marquee{--client-gap:3rem}
+.client-logo-card{width:220px;height:112px;flex-basis:220px;padding:1.15rem 1.35rem}
+.client-logo-card img{width:164px;height:66px;max-width:164px;max-height:66px}
+@media(max-width:700px){.client-marquee{--client-gap:1.5rem}.client-logo-card{width:166px;height:88px;flex-basis:166px;padding:.8rem}.client-logo-card img{width:126px;height:54px;max-width:126px;max-height:54px}}
