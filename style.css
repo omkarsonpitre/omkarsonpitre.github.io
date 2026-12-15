@@ -2602,3 +2602,11 @@ img { max-width: 100%; }
 .client-marquee-track.client-marquee-left{animation-name:client-marquee-right;animation-duration:56s;animation-delay:-17s}
 .client-marquee-track.client-marquee-right{animation-name:client-marquee-left;animation-duration:61s;animation-delay:-31s}
 @media(max-width:700px){.client-marquee{--client-gap:1.75rem}.client-logo-card{width:190px;height:100px;flex-basis:190px;padding:.9rem}.client-logo-card img{width:144px;height:60px;max-width:144px;max-height:60px}.client-marquee-track.client-marquee-left{animation-duration:42s;animation-delay:-13s}.client-marquee-track.client-marquee-right{animation-duration:46s;animation-delay:-23s}}
+
+/* Requested 4-over-5 client logo layout */
+.client-marquee{--client-gap:4.5rem}
+.client-logo-card{width:270px;height:140px;flex-basis:270px;padding:1.35rem 1.6rem}
+.client-logo-card img{width:202px;height:86px;max-width:202px;max-height:86px}
+.client-marquee-track.client-marquee-top{animation-name:client-marquee-right;animation-duration:48s;animation-delay:-14s}
+.client-marquee-track.client-marquee-bottom{animation-name:client-marquee-left;animation-duration:56s;animation-delay:-29s}
+@media(max-width:700px){.client-marquee{--client-gap:1.75rem}.client-logo-card{width:205px;height:108px;flex-basis:205px;padding:.9rem}.client-logo-card img{width:154px;height:64px;max-width:154px;max-height:64px}.client-marquee-track.client-marquee-top{animation-duration:38s;animation-delay:-11s}.client-marquee-track.client-marquee-bottom{animation-duration:44s;animation-delay:-22s}}
