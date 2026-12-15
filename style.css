@@ -2584,3 +2584,7 @@ img { max-width: 100%; }
 @keyframes client-marquee-left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - (var(--client-gap) / 2)))}}
 @keyframes client-marquee-right{from{transform:translateX(calc(-50% - (var(--client-gap) / 2)))}to{transform:translateX(0)}}
 @media(max-width:700px){.client-marquee{--client-gap:.75rem;gap:1rem}.client-logo-card{width:148px;height:78px;flex-basis:148px;padding:.7rem}.client-logo-card img{width:112px;height:48px;max-width:112px;max-height:48px}.client-marquee-left{animation-duration:36s}.client-marquee-right{animation-duration:40s}}
+
+/* Give client logos more breathing room between repeated sequence items */
+.client-marquee{--client-gap:2rem}
+@media(max-width:700px){.client-marquee{--client-gap:1.25rem}}
