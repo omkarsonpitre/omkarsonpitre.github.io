@@ -80,6 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('[data-lightbox-close]')?.addEventListener('click', closeImageLightbox);
   document.getElementById('resume-modal')?.addEventListener('click', e => { if (e.target.id === 'resume-modal') closeResumeModal(); });
   document.getElementById('image-lightbox')?.addEventListener('click', e => { if (e.target.id === 'image-lightbox') closeImageLightbox(); });
+  initGraphicDesignCarousel();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeResumeModal(); closeImageLightbox(); closeVideoModal(); } });
 });
 
@@ -137,4 +138,40 @@ async function handleResumeSubmit(event) {
     if (button) button.innerHTML = '<i class="fa-solid fa-download"></i> Download Resume';
     downloadResume();
   }
+}
+
+function initGraphicDesignCarousel() {
+  const carousel = document.querySelector('[data-design-carousel]');
+  const track = carousel?.querySelector('[data-design-track]');
+  if (!carousel || !track) return;
+  const slides = [...track.querySelectorAll('.design-card')];
+  const total = 5;
+  let active = total;
+  let timer = null;
+  let paused = false;
+  const currentLabel = carousel.querySelector('[data-design-current]');
+  const setTransform = (animate = true) => {
+    track.style.transition = animate ? '' : 'none';
+    const slide = slides[active];
+    if (!slide) return;
+    const offset = slide.offsetLeft - (track.parentElement.clientWidth - slide.offsetWidth) / 2;
+    track.style.transform = `translateX(${-offset}px)`;
+    slides.forEach((item, index) => item.classList.toggle('is-active', index === active));
+    if (currentLabel) currentLabel.textContent = String((active % total) + 1);
+  };
+  const normalize = () => {
+    if (active >= total * 2) { active -= total; setTransform(false); requestAnimationFrame(() => setTransform(true)); }
+    if (active < total) { active += total; setTransform(false); requestAnimationFrame(() => setTransform(true)); }
+  };
+  const move = (direction) => { active += direction; setTransform(true); window.setTimeout(normalize, 680); };
+  const start = () => { if (!paused) { window.clearInterval(timer); timer = window.setInterval(() => move(1), 5000); } };
+  const pause = () => { paused = true; window.clearInterval(timer); carousel.classList.add('is-paused'); };
+  slides.forEach(slide => slide.addEventListener('click', pause));
+  carousel.querySelector('.carousel-arrow-prev')?.addEventListener('click', () => { pause(); move(-1); });
+  carousel.querySelector('.carousel-arrow-next')?.addEventListener('click', () => { pause(); move(1); });
+  carousel.addEventListener('mouseenter', () => window.clearInterval(timer));
+  carousel.addEventListener('mouseleave', start);
+  window.addEventListener('resize', () => setTransform(false));
+  setTransform(false);
+  start();
 }
